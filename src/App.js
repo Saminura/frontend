@@ -8,8 +8,13 @@ import AboutPage from "./pages/AboutPage/AboutPage";
 import SingelPage from "./pages/SingelPage/SingelPage";
 import axios from "axios";
 import { useEffect } from "react";
+import { useState } from "react";
 
 function App() {
+  const [newCourses, setNewCourses] = useState([]);
+
+  console.log(newCourses);
+
   //             0     1      2
   // const array = [1, "Hello", false]
 
@@ -70,12 +75,6 @@ function App() {
   //   return courses.filter((course) => course.status == "unFinished");
   // };
 
-  const getCourse = (newCourses) => {
-    return newCourses.filter((course) => course.status == "unFinished");
-  };
-
-  console.log(getCourse(courses));
-
   // GET - получает данные (fetch / axios)
   // POST - отправляет данные
   // DELETE - удаляет данные
@@ -88,14 +87,10 @@ function App() {
 
   // axios - спеицальная библиотека для выполнения http запросов
 
-  useEffect(() => {
-  }, []);
-  
-  axios.get("http://localhost:8080/courses")
-    .then((response) => console.log(response))
+  // axios -
 
-  
-
+  // API - application program interface
+  //
 
   const numbers = [1, 3, 5, 8, 10, 20, 25, 30, 40, 50];
 
@@ -103,7 +98,15 @@ function App() {
 
   console.log(newNumbers);
 
+  useEffect(() => {
+    axios
+      .get("http://localhost:8008/courses")
+      .then((response) => setNewCourses(response.data));
+  }, []);
+
   // не завершеные курсы вывести
+
+  console.log(newCourses);
 
   return (
     <div className="App">
