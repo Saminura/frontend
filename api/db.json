@@ -1,12 +1,8 @@
 {
   "courses": [
-    {
-      "name": "HTML",
-      "duration": 3,
-      "descr": "Html - its good",
-      "time": 2,
-      "id": 1,
-      "status": "finish"
-    }
+    { "id": "1", "title": "HTML", "duration": 3, "descr": "Html - its good", "time": 2, "status": "finish" },
+    { "id": "2", "title": "CSS", "duration": 2, "descr": "Стили для сайта", "time": 2, "status": "finish" },
+    { "id": "3", "title": "JS", "duration": 4, "descr": "Язык программирования", "time": 2, "status": "finish" },
+    { "id": "4", "title": "React", "duration": 3, "descr": "Библиотека для интерфейсов", "time": 2, "status": "active" }
   ]
 }
